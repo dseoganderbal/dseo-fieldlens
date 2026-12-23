@@ -97,7 +97,7 @@
         else if (fileName === 'PVReports') parentMenuId = 'pvReportsMenu';
         else if (fileName === 'ImageCompressor') parentMenuId = 'navImageCompressor';
         else if (fileName === 'PdfCompressor') parentMenuId = 'navPdfCompressor';
-        else if (['WorkEntry', 'Verification', 'WorksList'].includes(fileName)) {
+        else if (['WorkEntry', 'Verification', 'VerificationV2', 'WorksList'].includes(fileName)) {
             parentMenuId = 'navWorks';
             document.querySelectorAll('.submenu-item').forEach(el => {
                 if (el.getAttribute('onclick') && el.getAttribute('onclick').includes(fileName)) {

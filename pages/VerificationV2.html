@@ -1,0 +1,493 @@
+<!--    VERIFICATION V2 PAGE (WITH COMPONENTS & NEW REPORT FORMAT)    -->
+<div id="page-verificationV2">
+
+    <div class="vf-page">
+
+        <!--    SECTION 1: Work Details    -->
+        <div class="vf-section animate-in delay-1">
+            <div class="vf-section-header">
+                <div class="vf-section-icon blue"><i class="fa-solid fa-magnifying-glass"></i></div>
+                <div>
+                    <div class="vf-section-title">Section 1 Work Details</div>
+                    <div class="vf-section-sub">Enter the workcode to auto-fetch work information</div>
+                </div>
+            </div>
+            <div class="vf-section-body">
+
+                <!-- Workcode lookup -->
+                <div class="vf-lookup-bar">
+                    <div class="form-field">
+                        <label class="field-label" for="vf2Workcode">Workcode <span class="req">*</span></label>
+                        <input type="text" class="form-control" id="vf2Workcode" placeholder="e.g. CDF-2025-26-0001"
+                            oninput="this.value=this.value.toUpperCase()"
+                            onkeydown="if(event.key==='Enter') fetchVerificationV2Work()" />
+                    </div>
+                    <button class="btn btn-primary" id="vf2FetchBtn" onclick="fetchVerificationV2Work()">
+                        <i class="fa-solid fa-search"></i> Fetch Details
+                    </button>
+                    <button class="btn btn-outline" onclick="clearVerificationV2Form()">
+                        <i class="fa-solid fa-rotate-left"></i> Clear
+                    </button>
+                </div>
+
+                <!-- Not found alert -->
+                <div class="vf-not-found" id="vf2NotFound">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <span>No work found for this workcode. Please check and try again.</span>
+                </div>
+
+                <!-- Found banner -->
+                <div class="vf-found-banner" id="vf2FoundBanner">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span id="vf2FoundMsg">Work details loaded successfully.</span>
+                </div>
+
+                <!-- Auto-filled fields (disabled) -->
+                <div class="vf-grid" id="vf2WorkFields" style="display:none;">
+                    <div class="form-field">
+                        <label class="field-label">Date of Receipt</label>
+                        <input type="text" class="form-control vf-readonly" id="vf2DateReceipt" disabled />
+                    </div>
+                    <div class="form-field">
+                        <label class="field-label">Assembly Constituency</label>
+                        <input type="text" class="form-control vf-readonly" id="vf2Constituency" disabled />
+                    </div>
+                    <div class="form-field" style="grid-column:1/-1;">
+                        <label class="field-label">Name of the Work</label>
+                        <textarea class="form-control vf-readonly" id="vf2WorkName" disabled rows="2"
+                            style="resize:none; height:auto; min-height:60px;"></textarea>
+                    </div>
+                    <div class="form-field">
+                        <label class="field-label">Scheme</label>
+                        <input type="text" class="form-control vf-readonly" id="vf2Scheme" disabled />
+                    </div>
+                    <div class="form-field">
+                        <label class="field-label">Mode of Tendering</label>
+                        <input type="text" class="form-control vf-readonly" id="vf2ModeTendering" disabled />
+                    </div>
+                    <div class="form-field">
+                        <label class="field-label">Department</label>
+                        <input type="text" class="form-control vf-readonly" id="vf2Dept" disabled />
+                    </div>
+                    <div class="form-field">
+                        <label class="field-label">Executing Agency</label>
+                        <input type="text" class="form-control vf-readonly" id="vf2Agency" disabled />
+                    </div>
+                    <div class="form-field">
+                        <label class="field-label">Block</label>
+                        <input type="text" class="form-control vf-readonly" id="vf2Block" disabled />
+                    </div>
+                    <div class="form-field">
+                        <label class="field-label">Location</label>
+                        <input type="text" class="form-control vf-readonly" id="vf2Location" disabled />
+                    </div>
+                    <div class="form-field">
+                        <label class="field-label">AA Cost (Rs. in Lakhs)</label>
+                        <input type="text" class="form-control vf-readonly" id="vf2AACost" disabled />
+                    </div>
+                    <div class="form-field">
+                        <label class="field-label">Allotted Cost (Rs. in Lakhs)</label>
+                        <input type="text" class="form-control vf-readonly" id="vf2AllottedCost" disabled />
+                    </div>
+                    <div class="form-field">
+                        <label class="field-label">Claim of Work (Rs. in Lakhs)</label>
+                        <input type="text" class="form-control vf-readonly" id="vf2Claim" disabled />
+                    </div>
+                    <div class="form-field"></div>
+                    <div class="form-field">
+                        <label class="field-label">Position of A/A</label>
+                        <input type="text" class="form-control vf-readonly" id="vf2AdminApproval" disabled />
+                    </div>
+                    <div class="form-field">
+                        <label class="field-label">A/A No. &amp; Date</label>
+                        <input type="text" class="form-control vf-readonly" id="vf2AANoDate" disabled />
+                    </div>
+                    <div class="form-field">
+                        <label class="field-label">Position of Technical Sanction</label>
+                        <input type="text" class="form-control vf-readonly" id="vf2PositionTS" disabled />
+                    </div>
+                    <div class="form-field">
+                        <label class="field-label">Technical Sanction No. &amp; Date</label>
+                        <input type="text" class="form-control vf-readonly" id="vf2TSNoDate" disabled />
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!--    SECTION 2: Verification Details    -->
+        <div class="vf-section vf-locked animate-in delay-2" id="vf2Section2">
+            <div class="vf-section-header">
+                <div class="vf-section-icon green"><i class="fa-solid fa-clipboard-check"></i></div>
+                <div>
+                    <div class="vf-section-title">Section 2 Verification Details</div>
+                    <div class="vf-section-sub">Enter component achievements, findings, and observations from the field visit</div>
+                </div>
+            </div>
+            <div class="vf-section-body">
+
+                <!-- Major Components (loaded from sheet; only Achieved is editable) -->
+                <div id="vf2ComponentsWrap" style="margin-bottom:20px;">
+                    <label class="field-label" style="margin-bottom:8px; display:block;">Major Components</label>
+                    <div class="table-responsive" style="border:1px solid var(--border-color); border-radius:8px; overflow-x:auto;">
+                        <table id="vf2ComponentsTable" style="width:100%; border-collapse:collapse; font-size:13px;">
+                            <thead>
+                                <tr style="background:var(--bg-hover); text-align:left;">
+                                    <th style="padding:10px 12px; width:70px; border-bottom:1px solid var(--border-color);">S.No.</th>
+                                    <th style="padding:10px 12px; border-bottom:1px solid var(--border-color);">Component</th>
+                                    <th style="padding:10px 12px; width:140px; border-bottom:1px solid var(--border-color);">Target</th>
+                                    <th style="padding:10px 12px; width:220px; border-bottom:1px solid var(--border-color);">Achieved <span class="req">*</span></th>
+                                </tr>
+                            </thead>
+                            <tbody id="vf2ComponentsBody"></tbody>
+                        </table>
+                    </div>
+                    <div id="vf2NoComponentsMsg" style="font-size:13px; color:var(--text-muted); padding:10px 4px; display:none;">
+                        <i class="fa-solid fa-circle-info"></i> No components defined for this work in the Google Sheet.
+                    </div>
+                </div>
+
+                <div class="vf-grid">
+
+                    <div class="form-field">
+                        <label class="field-label" for="vf2CompletionStatus">Whether Completed / Incomplete <span
+                                class="req">*</span></label>
+                        <select class="form-select" id="vf2CompletionStatus" onchange="toggleV2LeftOut()">
+                            <option value=""> Select </option>
+                            <option value="Completed">Completed</option>
+                            <option value="Incomplete">Incomplete</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label class="field-label" for="vf2Signboard">Signboard Installed <span
+                                class="req">*</span></label>
+                        <select class="form-select" id="vf2Signboard">
+                            <option value=""> Select </option>
+                            <option value="Yes">Yes</option>
+                            <option value="No">No</option>
+                        </select>
+                    </div>
+
+                    <!-- Conditional: Left out items -->
+                    <div class="form-field vf-conditional" id="vf2LeftOutWrap" style="grid-column:1/-1;">
+                        <label class="field-label" for="vf2LeftOut">If Incomplete Specify Left Out Items <span
+                                class="req">*</span></label>
+                        <input type="text" class="form-control" id="vf2LeftOut"
+                            placeholder="Describe the pending / left out items " />
+                    </div>
+
+                    <div class="form-field">
+                        <label class="field-label" for="vf2Quality">Condition / Quality of Work <span class="req">*</span></label>
+                        <select class="form-select" id="vf2Quality">
+                            <option value=""> Select </option>
+                            <option value="Good">Good</option>
+                            <option value="Satisfactory">Satisfactory</option>
+                            <option value="Bad">Bad</option>
+                            <option value="Any Other">Any Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label class="field-label" for="vf2DateVisit">Date of Visit <span class="req">*</span></label>
+                        <input type="date" class="form-control" id="vf2DateVisit" />
+                    </div>
+
+                    <div class="form-field" style="grid-column:1/-1;">
+                        <label class="field-label" for="vf2AssistingOfficer">Name and Designation of Officer of Executing Agency Assisting in the Verification</label>
+                        <input type="text" class="form-control" id="vf2AssistingOfficer"
+                            placeholder="e.g. Jan Mohammad (Supervisor) I&amp;FC GBL (optional)" />
+                    </div>
+
+                    <div class="form-field" style="grid-column:1/-1;">
+                        <label class="field-label" for="vf2Remarks">Remarks</label>
+                        <textarea class="form-control" id="vf2Remarks" rows="3"
+                            placeholder="Enter detailed remarks / observations "
+                            style="resize:vertical; min-height:80px;"></textarea>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!--    SECTION 3: Work Document    -->
+        <div class="vf-section vf-locked animate-in delay-3" id="vf2SectionDoc">
+            <div class="vf-section-header">
+                <div class="vf-section-icon blue"><i class="fa-solid fa-file-pdf"></i></div>
+                <div>
+                    <div class="vf-section-title">Section 3 Work Document</div>
+                    <div class="vf-section-sub">View the document associated with this work</div>
+                </div>
+            </div>
+            <div class="vf-section-body">
+                <div class="vf-grid">
+                    <div class="form-field">
+                        <label class="field-label">Document File</label>
+                        <div id="vf2WorkDocument" style="margin-top: 8px; font-size: 14px;">
+                            <span style="color:var(--text-muted);font-weight:400;">N/A</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!--    SECTION 4: Photographs    -->
+        <div class="vf-section vf-locked animate-in delay-4" id="vf2Section3">
+            <div class="vf-section-header">
+                <div class="vf-section-icon amber"><i class="fa-solid fa-camera"></i></div>
+                <div>
+                    <div class="vf-section-title">Section 4 Site Photographs</div>
+                    <div class="vf-section-sub">Upload up to 2 geo-tagged photographs via device storage</div>
+                </div>
+            </div>
+            <div class="vf-section-body">
+
+                <div class="photo-grid">
+
+                    <!-- Photo 1 -->
+                    <div class="photo-card" id="vf2PhotoCard1">
+                        <div class="photo-placeholder" id="vf2PhotoPlaceholder1" onclick="triggerV2PhotoUpload(1)">
+                            <div class="photo-placeholder-icon ph-blue">
+                                <i class="fa-solid fa-image"></i>
+                            </div>
+                            <div class="photo-placeholder-title">Photograph 1</div>
+                            <div class="photo-placeholder-sub">Click to add</div>
+                            <div class="photo-btn-row" onclick="event.stopPropagation()">
+                                <button class="photo-btn gal" onclick="triggerV2PhotoUpload(1)">
+                                    <i class="fa-solid fa-folder-open"></i> Gallery
+                                </button>
+                            </div>
+                        </div>
+                        <div class="photo-preview" id="vf2PhotoPreview1">
+                            <img src="" id="vf2PhotoImg1" alt="Photo 1" referrerpolicy="no-referrer" />
+                            <button class="photo-remove" onclick="removeV2Photo(1)" title="Remove photo">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        </div>
+                        <input type="file" id="vf2PhotoInput1" accept="image/*" style="display:none"
+                            onchange="handleV2PhotoSelect(event,1)" />
+                    </div>
+
+                    <!-- Photo 2 -->
+                    <div class="photo-card" id="vf2PhotoCard2">
+                        <div class="photo-placeholder" id="vf2PhotoPlaceholder2" onclick="triggerV2PhotoUpload(2)">
+                            <div class="photo-placeholder-icon ph-green">
+                                <i class="fa-solid fa-image"></i>
+                            </div>
+                            <div class="photo-placeholder-title">Photograph 2</div>
+                            <div class="photo-placeholder-sub">Click to add</div>
+                            <div class="photo-btn-row" onclick="event.stopPropagation()">
+                                <button class="photo-btn gal" onclick="triggerV2PhotoUpload(2)">
+                                    <i class="fa-solid fa-folder-open"></i> Gallery
+                                </button>
+                            </div>
+                        </div>
+                        <div class="photo-preview" id="vf2PhotoPreview2">
+                            <img src="" id="vf2PhotoImg2" alt="Photo 2" referrerpolicy="no-referrer" />
+                            <button class="photo-remove" onclick="removeV2Photo(2)" title="Remove photo">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        </div>
+                        <input type="file" id="vf2PhotoInput2" accept="image/*" style="display:none"
+                            onchange="handleV2PhotoSelect(event,2)" />
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+        <!--    Actions    -->
+        <div class="vf-actions vf-locked animate-in delay-5" id="vf2ActionsWrap">
+            <button class="btn btn-primary" id="vf2PrintBtn" onclick="generateV2PDF()"
+                style="display:none; justify-content: center;">
+                <i class="fa-solid fa-file-pdf"></i> Print / PDF
+            </button>
+            <button class="btn btn-outline" onclick="clearVerificationV2Form()">
+                <i class="fa-solid fa-rotate-left"></i> Reset Form
+            </button>
+            <button class="btn btn-primary" id="vf2SaveBtn" onclick="submitVerificationV2()">
+                <i class="fa-solid fa-floppy-disk"></i> Save Verification
+            </button>
+        </div>
+
+    </div><!-- /.vf-page -->
+
+    <!-- PDF Template (Hidden from view but rendered for html2pdf) -->
+    <div id="pdf2TemplateWrapper" style="position: absolute; left: -9999px; top: 0; width: 750px;">
+        <div id="pdf2Template"
+            style="width: 100%; padding: 12px 16px; font-family: 'Roboto', sans-serif; background: white; color: #000 !important; font-size: 11.5px; line-height: 1.3;">
+            <h2 style="text-align: center; margin: 0 0 10px 0; font-size: 15px; font-weight: 700; color: #000 !important;">
+                Physical Verification Report
+            </h2>
+            <table style="width: 100%; border-collapse: collapse; table-layout: fixed; color: #000 !important; font-size: 11.5px;">
+                <colgroup>
+                    <col style="width: 8%;" />
+                    <col style="width: 42%;" />
+                    <col style="width: 25%;" />
+                    <col style="width: 25%;" />
+                </colgroup>
+                <tbody>
+                    <!-- 1. General Information -->
+                    <tr style="font-weight: bold;">
+                        <td style="border: 1px solid #000; padding: 5px 7px; text-align: center;">1</td>
+                        <td style="border: 1px solid #000; padding: 5px 7px;">General Information</td>
+                        <td colspan="2" style="border: 1px solid #000; padding: 5px 7px;"></td>
+                    </tr>
+                    <tr>
+                        <td style="border: 1px solid #000; padding: 5px 7px; text-align: center;">1.1</td>
+                        <td style="border: 1px solid #000; padding: 5px 7px;">Name of the Work</td>
+                        <td colspan="2" style="border: 1px solid #000; padding: 5px 7px; text-align: center;" id="pdf2NameOfWork"></td>
+                    </tr>
+                    <tr>
+                        <td style="border: 1px solid #000; padding: 5px 7px; text-align: center;">1.2</td>
+                        <td style="border: 1px solid #000; padding: 5px 7px;">Location</td>
+                        <td colspan="2" style="border: 1px solid #000; padding: 5px 7px; text-align: center;" id="pdf2Location"></td>
+                    </tr>
+                    <tr>
+                        <td style="border: 1px solid #000; padding: 5px 7px; text-align: center;">1.3</td>
+                        <td style="border: 1px solid #000; padding: 5px 7px;">Scheme</td>
+                        <td colspan="2" style="border: 1px solid #000; padding: 5px 7px; text-align: center;" id="pdf2Scheme">CDF, Ganderbal</td>
+                    </tr>
+
+                    <!-- 2. Financial Details -->
+                    <tr style="font-weight: bold;">
+                        <td style="border: 1px solid #000; padding: 5px 7px; text-align: center;">2</td>
+                        <td style="border: 1px solid #000; padding: 5px 7px;">Financial Details</td>
+                        <td colspan="2" style="border: 1px solid #000; padding: 5px 7px;"></td>
+                    </tr>
+                    <tr>
+                        <td style="border: 1px solid #000; padding: 5px 7px; text-align: center;">2.1</td>
+                        <td style="border: 1px solid #000; padding: 5px 7px;">Approved Cost of the work</td>
+                        <td colspan="2" style="border: 1px solid #000; padding: 5px 7px; text-align: center;" id="pdf2ApprovedCost"></td>
+                    </tr>
+                    <tr>
+                        <td style="border: 1px solid #000; padding: 5px 7px; text-align: center;">2.2</td>
+                        <td style="border: 1px solid #000; padding: 5px 7px;">Allotted Cost</td>
+                        <td colspan="2" style="border: 1px solid #000; padding: 5px 7px; text-align: center;" id="pdf2AllottedCost"></td>
+                    </tr>
+                    <tr>
+                        <td style="border: 1px solid #000; padding: 5px 7px; text-align: center;">2.3</td>
+                        <td style="border: 1px solid #000; padding: 5px 7px;">Claim of the Work</td>
+                        <td colspan="2" style="border: 1px solid #000; padding: 5px 7px; text-align: center;" id="pdf2ClaimCost"></td>
+                    </tr>
+
+                    <!-- 3. Codal Formalities -->
+                    <tr style="font-weight: bold;">
+                        <td style="border: 1px solid #000; padding: 5px 7px; text-align: center;">3</td>
+                        <td style="border: 1px solid #000; padding: 5px 7px;">Codal Formalities</td>
+                        <td colspan="2" style="border: 1px solid #000; padding: 5px 7px;"></td>
+                    </tr>
+                    <tr>
+                        <td style="border: 1px solid #000; padding: 5px 7px; text-align: center;">3.1</td>
+                        <td style="border: 1px solid #000; padding: 5px 7px;">Position A/A</td>
+                        <td colspan="2" style="border: 1px solid #000; padding: 5px 7px; text-align: center;" id="pdf2PositionAA"></td>
+                    </tr>
+                    <tr>
+                        <td style="border: 1px solid #000; padding: 5px 7px; text-align: center;">3.2</td>
+                        <td style="border: 1px solid #000; padding: 5px 7px;">Mode of Tendering (E-Tender/GeM/Others)</td>
+                        <td colspan="2" style="border: 1px solid #000; padding: 5px 7px; text-align: center;" id="pdf2ModeTendering"></td>
+                    </tr>
+                    <tr>
+                        <td style="border: 1px solid #000; padding: 5px 7px; text-align: center;">3.3</td>
+                        <td style="border: 1px solid #000; padding: 5px 7px;">Position of Technical Sanction</td>
+                        <td colspan="2" style="border: 1px solid #000; padding: 5px 7px; text-align: center;" id="pdf2PositionTS"></td>
+                    </tr>
+
+                    <!-- 4. Physical Status -->
+                    <tr style="font-weight: bold;">
+                        <td style="border: 1px solid #000; padding: 5px 7px; text-align: center;">4</td>
+                        <td style="border: 1px solid #000; padding: 5px 7px;">Physical Status</td>
+                        <td colspan="2" style="border: 1px solid #000; padding: 5px 7px;"></td>
+                    </tr>
+                    <tr style="font-weight: bold;">
+                        <td style="border: 1px solid #000; padding: 5px 7px; text-align: center;">4.1</td>
+                        <td style="border: 1px solid #000; padding: 5px 7px;">Major Components</td>
+                        <td style="border: 1px solid #000; padding: 5px 7px; text-align: center;">Target</td>
+                        <td style="border: 1px solid #000; padding: 5px 7px; text-align: center;">Achieved</td>
+                    </tr>
+                </tbody>
+
+                <!-- Dynamic Major Component rows (4.1.1, 4.1.2, ...) -->
+                <tbody id="pdf2ComponentsBody"></tbody>
+
+                <tbody>
+                    <tr>
+                        <td style="border: 1px solid #000; padding: 5px 7px; text-align: center;">4.2</td>
+                        <td style="border: 1px solid #000; padding: 5px 7px;">Whether the work has been Completed or Is Incomplete</td>
+                        <td colspan="2" style="border: 1px solid #000; padding: 5px 7px; text-align: center;" id="pdf2CompletionStatus"></td>
+                    </tr>
+                    <tr>
+                        <td style="border: 1px solid #000; padding: 5px 7px; text-align: center;">4.2.1</td>
+                        <td style="border: 1px solid #000; padding: 5px 7px;">If Incomplete specify left out items</td>
+                        <td colspan="2" style="border: 1px solid #000; padding: 5px 7px; text-align: center;" id="pdf2LeftOut"></td>
+                    </tr>
+                    <tr>
+                        <td style="border: 1px solid #000; padding: 5px 7px; text-align: center;">4.3</td>
+                        <td style="border: 1px solid #000; padding: 5px 7px;">Whether sign board has been installed (Yes/No)</td>
+                        <td colspan="2" style="border: 1px solid #000; padding: 5px 7px; text-align: center;" id="pdf2Signboard"></td>
+                    </tr>
+                    <tr>
+                        <td style="border: 1px solid #000; padding: 5px 7px; text-align: center;">4.4</td>
+                        <td style="border: 1px solid #000; padding: 5px 7px;">Condition (Good/Bad/Satisfactory/Any other)</td>
+                        <td colspan="2" style="border: 1px solid #000; padding: 5px 7px; text-align: center;" id="pdf2Quality"></td>
+                    </tr>
+                    <tr>
+                        <td style="border: 1px solid #000; padding: 5px 7px; text-align: center;">4.5</td>
+                        <td style="border: 1px solid #000; padding: 5px 7px;">Remarks</td>
+                        <td colspan="2" style="border: 1px solid #000; padding: 5px 7px; text-align: left;" id="pdf2Remarks"></td>
+                    </tr>
+                    <tr style="font-weight: bold;">
+                        <td style="border: 1px solid #000; padding: 5px 7px; text-align: center;">4.6</td>
+                        <td style="border: 1px solid #000; padding: 5px 7px;">Geo-tagged Photograph</td>
+                        <td colspan="2" style="border: 1px solid #000; padding: 5px 7px;"></td>
+                    </tr>
+                    <tr style="page-break-inside: avoid;">
+                        <td colspan="4" style="border: 1px solid #000; padding: 0; text-align: center;">
+                            <table id="pdf2PhotoTable"
+                                style="width: 100%; border-collapse: separate; border-spacing: 0; color: #000 !important; table-layout: fixed;">
+                                <tr>
+                                    <td style="width: 50%; height: 228px; padding: 4px; border-right: 1px solid #000; vertical-align: middle;">
+                                        <img id="pdf2Photo1" src=""
+                                            style="width: 100%; height: 220px; object-fit: cover; display: none; margin: 0 auto;" />
+                                    </td>
+                                    <td style="width: 50%; height: 228px; padding: 4px; vertical-align: middle;">
+                                        <img id="pdf2Photo2" src=""
+                                            style="width: 100%; height: 220px; object-fit: cover; display: none; margin: 0 auto;" />
+                                    </td>
+                                </tr>
+                            </table>
+                            <table id="pdf2NoPhotos"
+                                style="width: 100%; border-collapse: separate; border-spacing: 0; color: #000 !important; table-layout: fixed; display: none;">
+                                <tr>
+                                    <td style="height: 200px; vertical-align: middle; text-align: center;">No photographs available</td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div style="margin-top: 14px; padding: 0 4px; color: #000 !important; page-break-inside: avoid;">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 24px;">
+                    <div style="width: 50%;">
+                        <div style="font-weight: bold; line-height: 1.35;">Name and Designation of officer<br>of Executing Agency assisting in the Verification</div>
+                        <div id="pdf2AssistingOfficer" style="font-weight: bold; margin-top: 16px; min-height: 16px;"></div>
+                    </div>
+                    <div style="width: 45%; text-align: center; font-weight: bold; padding-top: 8px;">
+                        Signature of the Verification Officer
+                    </div>
+                </div>
+
+                <div style="margin-top: 12px; font-weight: bold;">
+                    Date of Verification: &nbsp;&nbsp;<span id="pdf2DateVisit"></span>
+                </div>
+
+                <div style="text-align: center; font-weight: bold; margin-top: 18px;">
+                    District Statistical &amp; Evaluation Officer, Ganderbal
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- END verification V2 page -->

@@ -20,6 +20,7 @@
         document.getElementById('navPdfCompressor').style.display = 'none';
         document.getElementById('workEntryMenu').style.display = 'flex';
         document.getElementById('verificationMenu').style.display = 'flex';
+        document.getElementById('verificationV2Menu').style.display = 'flex';
         document.getElementById('worksListMenu').style.display = 'flex';
         document.getElementById('navReportsLabel').style.display = 'block';
         document.getElementById('pvReportsMenu').style.display = 'flex';
@@ -42,6 +43,7 @@
         if (role === 'Viewer') {
             document.getElementById('workEntryMenu').style.display = 'none';
             document.getElementById('verificationMenu').style.display = 'none';
+            document.getElementById('verificationV2Menu').style.display = 'none';
         }
         
         // Utility Features
