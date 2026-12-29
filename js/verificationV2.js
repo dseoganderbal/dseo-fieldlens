@@ -478,18 +478,18 @@ function generateV2PDF() {
             const tr = document.createElement('tr');
             tr.style.pageBreakInside = 'avoid';
             tr.innerHTML = `
-                <td style="border: 1px solid #000; padding: 5px 7px; text-align: center;">4.1.${idx + 1}</td>
-                <td style="border: 1px solid #000; padding: 5px 7px;">${escapeV2Html(c.component || '—')}</td>
-                <td style="border: 1px solid #000; padding: 5px 7px; text-align: center;">${escapeV2Html(formatV2Target(c))}</td>
-                <td style="border: 1px solid #000; padding: 5px 7px; text-align: center;">${escapeV2Html(achievedLive)}</td>
+                <td style="border: 1px solid #000; padding: 5px 7px; text-align: center; color: #000;">4.1.${idx + 1}</td>
+                <td style="border: 1px solid #000; padding: 5px 7px; text-align: left; color: #000;">${escapeV2Html(c.component || '—')}</td>
+                <td style="border: 1px solid #000; padding: 5px 7px; text-align: center; color: #000;">${escapeV2Html(formatV2Target(c))}</td>
+                <td style="border: 1px solid #000; padding: 5px 7px; text-align: center; color: #000;">${escapeV2Html(achievedLive)}</td>
             `;
             pdfCompBody.appendChild(tr);
         });
     } else {
         const tr = document.createElement('tr');
         tr.innerHTML = `
-            <td style="border: 1px solid #000; padding: 5px 7px; text-align: center;">4.1.1</td>
-            <td colspan="3" style="border: 1px solid #000; padding: 5px 7px; text-align: center; color: #555;">No components specified</td>
+            <td style="border: 1px solid #000; padding: 5px 7px; text-align: center; color: #000;">4.1.1</td>
+            <td colspan="3" style="border: 1px solid #000; padding: 5px 7px; text-align: center; color: #000;">No components specified</td>
         `;
         pdfCompBody.appendChild(tr);
     }

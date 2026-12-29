@@ -2686,6 +2686,15 @@
         border-collapse: collapse !important;
     }
 
+    #pdf2Template,
+    #pdf2Template * {
+        color: #000 !important;
+    }
+
+    #pdf2Template table {
+        border-collapse: collapse !important;
+    }
+
     /* --- Custom Geo-Tagged Camera --- */
     .camera-modal {
         position: fixed;
