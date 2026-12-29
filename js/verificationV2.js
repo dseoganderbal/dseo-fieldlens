@@ -554,21 +554,7 @@ function generateV2PDF() {
                 ctx.fillStyle = '#ffffff';
                 ctx.fillRect(0, 0, targetWidth, targetHeight);
 
-                const iw = img.naturalWidth || img.width;
-                const ih = img.naturalHeight || img.height;
-                const imgRatio = iw / ih;
-                const targetRatio = targetWidth / targetHeight;
-                let sx = 0, sy = 0, sw = iw, sh = ih;
-
-                if (imgRatio > targetRatio) {
-                    sw = ih * targetRatio;
-                    sx = (iw - sw) / 2;
-                } else {
-                    sh = iw / targetRatio;
-                    sy = (ih - sh) / 2;
-                }
-
-                ctx.drawImage(img, sx, sy, sw, sh, 0, 0, targetWidth, targetHeight);
+                ctx.drawImage(img, 0, 0, targetWidth, targetHeight);
                 resolve(canvas.toDataURL('image/jpeg', 0.88));
             };
             img.onerror = () => resolve(dataUrl);
