@@ -446,8 +446,7 @@ function generateV2PDF() {
     // 1. General Information
     document.getElementById('pdf2NameOfWork').textContent = document.getElementById('vf2WorkName').value || '—';
     const loc = document.getElementById('vf2Location').value.trim();
-    const blk = document.getElementById('vf2Block').value.trim();
-    document.getElementById('pdf2Location').textContent = [loc, blk].filter(Boolean).join(', ') || '—';
+    document.getElementById('pdf2Location').textContent = loc || '—';
     const constituency = document.getElementById('vf2Constituency').value.trim();
     document.getElementById('pdf2Scheme').textContent = constituency ? `CDF, ${constituency}` : '—';
 
