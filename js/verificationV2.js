@@ -175,8 +175,9 @@ function fetchVerificationV2Work() {
             // Fill disabled fields
             document.getElementById('vf2DateReceipt').value = data.recieptdate || data.date || data['date of receipt'] || '';
             document.getElementById('vf2WorkName').value = data.name || '';
-            document.getElementById('vf2Constituency').value = data.constituency || '';
-            document.getElementById('vf2Scheme').value = data.scheme || 'CDF, Ganderbal';
+            const constituency = (data.constituency || '').trim();
+            document.getElementById('vf2Constituency').value = constituency;
+            document.getElementById('vf2Scheme').value = constituency ? `CDF, ${constituency}` : '';
             document.getElementById('vf2ModeTendering').value = data['mode of tendering'] || data['mode of tendering (e-tender/gem/others)'] || '';
             document.getElementById('vf2Dept').value = data.dept || '';
             document.getElementById('vf2Agency').value = data.agency || '';
@@ -449,7 +450,7 @@ function generateV2PDF() {
     const loc = document.getElementById('vf2Location').value.trim();
     const blk = document.getElementById('vf2Block').value.trim();
     document.getElementById('pdf2Location').textContent = [loc, blk].filter(Boolean).join(', ') || '—';
-    document.getElementById('pdf2Scheme').textContent = document.getElementById('vf2Scheme').value.trim() || 'CDF, Ganderbal';
+    document.getElementById('pdf2Scheme').textContent = document.getElementById('vf2Scheme').value.trim() || '—';
 
     // 2. Financial Details
     document.getElementById('pdf2ApprovedCost').textContent = document.getElementById('vf2AACost').value || '—';
