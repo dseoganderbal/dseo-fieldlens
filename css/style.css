@@ -2695,6 +2695,10 @@
         border-collapse: collapse !important;
     }
 
+    #pdf2Template > table > tbody > tr > td:nth-child(2):not([colspan="3"]) {
+        text-align: left !important;
+    }
+
     /* --- Custom Geo-Tagged Camera --- */
     .camera-modal {
         position: fixed;

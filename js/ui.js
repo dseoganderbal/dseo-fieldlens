@@ -191,7 +191,7 @@
                 <div class="spinner-label">Loading</div>
             </div>`;
 
-        fetch('pages/' + fileName + '.html')
+        fetch('pages/' + fileName + '.html', { cache: 'no-store' })
             .then(res => {
                 if (!res.ok) throw new Error("Page not found");
                 return res.text();
