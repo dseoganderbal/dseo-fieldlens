@@ -135,7 +135,7 @@ function fetchVerificationV2Work() {
     if (typeof showLoader === 'function') showLoader('vf2PhotoImg2');
 
     const textFields = [
-        'vf2DateReceipt', 'vf2WorkName', 'vf2Constituency', 'vf2Scheme', 'vf2ModeTendering',
+        'vf2DateReceipt', 'vf2WorkName', 'vf2Constituency', 'vf2ModeTendering',
         'vf2Dept', 'vf2Agency', 'vf2Block', 'vf2Location',
         'vf2AACost', 'vf2AllottedCost', 'vf2Claim',
         'vf2AdminApproval', 'vf2AANoDate', 'vf2PositionTS', 'vf2TSNoDate',
@@ -175,9 +175,7 @@ function fetchVerificationV2Work() {
             // Fill disabled fields
             document.getElementById('vf2DateReceipt').value = data.recieptdate || data.date || data['date of receipt'] || '';
             document.getElementById('vf2WorkName').value = data.name || '';
-            const constituency = (data.constituency || '').trim();
-            document.getElementById('vf2Constituency').value = constituency;
-            document.getElementById('vf2Scheme').value = constituency ? `CDF, ${constituency}` : '';
+            document.getElementById('vf2Constituency').value = (data.constituency || '').trim();
             document.getElementById('vf2ModeTendering').value = data['mode of tendering'] || data['mode of tendering (e-tender/gem/others)'] || '';
             document.getElementById('vf2Dept').value = data.dept || '';
             document.getElementById('vf2Agency').value = data.agency || '';
@@ -292,7 +290,7 @@ function clearVerificationV2Form() {
     document.getElementById('vf2WorkFields').style.display = 'none';
 
     [
-        'vf2DateReceipt', 'vf2WorkName', 'vf2Constituency', 'vf2Scheme', 'vf2ModeTendering',
+        'vf2DateReceipt', 'vf2WorkName', 'vf2Constituency', 'vf2ModeTendering',
         'vf2Dept', 'vf2Agency', 'vf2Block', 'vf2Location',
         'vf2AACost', 'vf2AllottedCost', 'vf2Claim',
         'vf2AdminApproval', 'vf2AANoDate', 'vf2PositionTS', 'vf2TSNoDate',
@@ -450,7 +448,8 @@ function generateV2PDF() {
     const loc = document.getElementById('vf2Location').value.trim();
     const blk = document.getElementById('vf2Block').value.trim();
     document.getElementById('pdf2Location').textContent = [loc, blk].filter(Boolean).join(', ') || '—';
-    document.getElementById('pdf2Scheme').textContent = document.getElementById('vf2Scheme').value.trim() || '—';
+    const constituency = document.getElementById('vf2Constituency').value.trim();
+    document.getElementById('pdf2Scheme').textContent = constituency ? `CDF, ${constituency}` : '—';
 
     // 2. Financial Details
     document.getElementById('pdf2ApprovedCost').textContent = document.getElementById('vf2AACost').value || '—';
